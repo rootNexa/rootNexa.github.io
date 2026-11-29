@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seite nicht gefunden – rootNexa</title>
+  <meta name="description" content="Diese Seite gibt es nicht.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0B0B0D">
+  <meta name="color-scheme" content="dark">
+  <!-- Diese Seite hat alles in sich. So klappt sie auch bei falschen Unter-Adressen. -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0D'/%3E%3Cpath d='M16 52 V12 L48 52 V12' fill='none' stroke='%23E0001A' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      background:
+        radial-gradient(closest-side at 50% 0%, rgba(224, 0, 26, 0.2), transparent 70%) no-repeat center top / min(900px, 140vw) 520px,
+        #0B0B0D;
+      color: #F5F5F7;
+      font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      text-align: center;
+    }
+    main { max-width: 520px; }
+    .logo { width: 72px; height: 72px; margin: 0 auto 28px; display: block; }
+    .code {
+      margin: 0;
+      color: #FF3B4E;
+      font-family: "Cascadia Code", Consolas, ui-monospace, monospace;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+    }
+    h1 {
+      margin: 10px 0 14px;
+      font-size: clamp(2.2rem, 9vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    p { margin: 0; color: #B9B9C2; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      margin-top: 32px;
+      padding: 12px 26px;
+      background: #E0001A;
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 12px;
+    }
+    .btn:hover { background: #F2102A; }
+    .btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Nexa Systems Logo">
+      <rect width="64" height="64" rx="14" fill="#141417" stroke="#2A2A31"/>
+      <path d="M16 52 V12 L48 52 V12" fill="none" stroke="#E0001A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <p class="code">FEHLER 404</p>
+    <h1>Seite nicht gefunden</h1>
+    <p>Diese Seite gibt es nicht. Vielleicht ist der Link alt.</p>
+    <a class="btn" id="heim" href="/">Zur Startseite</a>
+  </main>
+  <script>
+    /* Aus einem Ordner geöffnet? Dann führt der Knopf zur Datei index.html. */
+    if (location.protocol === 'file:') {
+      document.getElementById('heim').setAttribute('href', 'index.html');
+    }
+  </script>
+</body>
+</html>
