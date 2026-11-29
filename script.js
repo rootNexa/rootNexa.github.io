@@ -11,7 +11,7 @@ const CONFIG = {
 
   // Dein Discord-Name. Solange hier nichts steht, wird das Discord-Feld
   // im Bereich "Kontakt" nicht gezeigt.
-  discord: '',
+  discord: 'bomba_now',
 
   // Adresse der Status-Seite und der Status-Daten.
   statusSeite: 'https://status.nexasystems.me',
