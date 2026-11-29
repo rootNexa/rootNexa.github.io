@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Seite nicht gefunden – rootNexa</title>
-  <meta name="description" content="Diese Seite gibt es nicht.">
+  <title>Page not found – rootNexa</title>
+  <meta name="description" content="This page does not exist.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0B0B0D">
   <meta name="color-scheme" content="dark">
@@ -59,25 +59,40 @@
       border-radius: 12px;
     }
     .btn:hover { background: #F2102A; }
-    .btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   </style>
 </head>
 <body>
   <main>
-    <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Nexa Systems Logo">
+    <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Nexa Systems logo">
       <rect width="64" height="64" rx="14" fill="#141417" stroke="#2A2A31"/>
       <path d="M16 52 V12 L48 52 V12" fill="none" stroke="#E0001A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
-    <p class="code">FEHLER 404</p>
-    <h1>Seite nicht gefunden</h1>
-    <p>Diese Seite gibt es nicht. Vielleicht ist der Link alt.</p>
-    <a class="btn" id="heim" href="/">Zur Startseite</a>
+    <p class="code" id="code">ERROR 404</p>
+    <h1 id="titel">Page not found</h1>
+    <p id="text">This page does not exist. The link may be outdated.</p>
+    <a class="btn" id="heim" href="/">Back to the home page</a>
   </main>
   <script>
-    /* Aus einem Ordner geöffnet? Dann führt der Knopf zur Datei index.html. */
-    if (location.protocol === 'file:') {
-      document.getElementById('heim').setAttribute('href', 'index.html');
-    }
+    (function () {
+      /* Aus einem Ordner geöffnet? Dann führt der Knopf zur Datei index.html. */
+      if (location.protocol === 'file:') {
+        document.getElementById('heim').setAttribute('href', 'index.html');
+      }
+      /* Wer auf der Hauptseite Deutsch gewählt hat, sieht auch hier Deutsch. */
+      var l = null, q = null;
+      try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+      try { l = localStorage.getItem('nexa-lang'); } catch (e) {}
+      if (q === 'de' || q === 'en') l = q;
+      if (l === 'de') {
+        document.documentElement.lang = 'de';
+        document.title = 'Seite nicht gefunden – rootNexa';
+        document.getElementById('code').textContent = 'FEHLER 404';
+        document.getElementById('titel').textContent = 'Seite nicht gefunden';
+        document.getElementById('text').textContent = 'Diese Seite gibt es nicht. Vielleicht ist der Link alt.';
+        document.getElementById('heim').textContent = 'Zur Startseite';
+      }
+    })();
   </script>
 </body>
 </html>

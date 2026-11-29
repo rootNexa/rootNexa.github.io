@@ -31,7 +31,8 @@
     <rect x="80" y="196" width="44" height="4" rx="2" fill="#E0001A"/>
     <text x="140" y="207" font-size="26" font-weight="600" letter-spacing="6" fill="#B9B9C2">NEXA SYSTEMS</text>
     <text x="76" y="340" font-size="128" font-weight="800" letter-spacing="-5" fill="#F5F5F7">root<tspan fill="#FF3B4E">Nexa</tspan></text>
-    <text x="80" y="410" font-size="34" font-weight="400" fill="#B9B9C2">Bots, Dashboards und Spiel-Server.</text>
+    <text x="80" y="402" font-size="34" font-weight="600" fill="#F5F5F7">Full-stack developer</text>
+    <text x="80" y="444" font-size="25" font-weight="400" fill="#B9B9C2">Community platforms, bots and game infrastructure.</text>
     <text x="80" y="520" font-size="24" font-weight="600" fill="#F5F5F7">rootnexa.github.io</text>
   </g>
 </svg>
