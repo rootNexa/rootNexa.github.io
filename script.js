@@ -19,9 +19,9 @@ const CONFIG = {
   // Achtung: In index.html steht die Adresse noch einmal im <noscript>-Teil.
   email: 'root@nexasystems.me',
 
-  // Dein Discord-Name. Solange hier nichts steht, wird das Discord-Feld
-  // im Bereich "Contact" nicht gezeigt.
-  discord: 'bomba_now',
+  // Persoenlicher Discord-Name: absichtlich LEER (30.11.2026). Niemand soll dich
+  // privat adden. Kontakt laeuft ueber E-Mail und den Nexa-Systems-Server.
+  discord: '',
 
   // Adresse der Status-Seite und der Status-Daten.
   statusSeite: 'https://status.nexasystems.me',
