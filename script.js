@@ -17,7 +17,7 @@ const CONFIG = {
   // E-Mail-Adresse für Projekt-Anfragen. Nur hier ändern.
   // Steht hier nichts, verschwinden das Formular und das E-Mail-Feld.
   // Achtung: In index.html steht die Adresse noch einmal im <noscript>-Teil.
-  email: 'hello@nexasystems.me',
+  email: 'root@nexasystems.me',
 
   // Dein Discord-Name. Solange hier nichts steht, wird das Discord-Feld
   // im Bereich "Contact" nicht gezeigt.
