@@ -167,6 +167,9 @@ button { font: inherit; color: inherit; }
 }
 .nav a:hover { color: var(--text); background: var(--panel); }
 .nav a[aria-current="true"] { color: var(--text); box-shadow: inset 0 -2px 0 var(--red); border-radius: 10px 10px 0 0; }
+/* Menü-Punkt "Start a project": etwas auffälliger */
+.nav a.nav-cta { color: var(--red-hell); font-weight: 600; }
+.nav a.nav-cta:hover { color: #fff; }
 
 .top-tools {
   display: flex;
@@ -223,7 +226,7 @@ button { font: inherit; color: inherit; }
 html:not(.js) .lang,
 html:not(.js) .menu-btn { display: none; }
 
-@media (max-width: 979px) {
+@media (max-width: 1099px) {
   html:not(.js) .top-in { flex-wrap: wrap; padding-block: var(--s2); }
   html:not(.js) .nav { flex-wrap: wrap; }
 
@@ -390,6 +393,7 @@ h1 {
   color: var(--text);
 }
 .btn-ghost:hover { border-color: var(--red-hell); background: var(--panel-2); }
+.btn-accent { border-color: rgba(255, 59, 78, 0.55); }
 
 /* großes N rechts (nur auf breiten Bildschirmen) */
 .hero-mark { display: none; }
@@ -1014,6 +1018,189 @@ h2 {
 .status-zeit:empty { display: none; }
 .status-side .text-link { margin-top: 14px; }
 
+/* ---------- Projekt anfragen (Formular) ---------- */
+
+html:not(.js) .enquiry { display: none; }
+
+.enquiry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(var(--s4), 2vw, var(--s5));
+  align-items: start;
+}
+@media (min-width: 940px) {
+  .enquiry { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+}
+
+.form,
+.direct {
+  padding: clamp(var(--s5), 3vw, 36px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.form {
+  display: grid;
+  gap: var(--s5);
+}
+
+.field { display: grid; gap: var(--s2); min-width: 0; }
+.field-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s5);
+}
+@media (min-width: 620px) {
+  .field-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+.field label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.optional { color: var(--soft); font-weight: 400; }
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 13px var(--s4);
+  background: var(--bg);
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  color-scheme: dark;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field textarea {
+  min-height: 168px;
+  resize: vertical;
+}
+.field select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B9B9C2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 18px 18px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.field input:hover,
+.field select:hover,
+.field textarea:hover { border-color: #55555f; }
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 3px solid var(--red-hell);
+  outline-offset: 2px;
+  border-color: var(--red-hell);
+  border-radius: 12px;
+}
+.field [aria-invalid="true"] {
+  border-color: var(--red-hell);
+  box-shadow: 0 0 0 3px rgba(255, 59, 78, 0.18);
+}
+
+.field-hint {
+  color: var(--red-hell);
+  font-size: 0.925rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.field-hint:empty { display: none; }
+
+.form-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s4) var(--s5);
+}
+.form-foot .btn { flex: none; }
+.form-note {
+  flex: 1 1 240px;
+  color: var(--soft);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.form-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1) var(--s3);
+  font-size: 0.975rem;
+  font-weight: 600;
+}
+/* Solange nichts gemeldet wird, nimmt die Zeile keinen Platz ein. */
+.form-info:not(.is-on) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Kasten neben dem Formular: Adresse zum Kopieren */
+.direct {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.direct h3 {
+  margin-top: var(--s2);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.direct-mail {
+  margin-top: var(--s4);
+  font-size: clamp(1.2rem, 5.2vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+  -webkit-user-select: all;
+  user-select: all;
+}
+.direct-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3) var(--s5);
+  margin-top: var(--s5);
+}
+.direct-list {
+  display: grid;
+  gap: var(--s3);
+  margin-top: var(--s2);
+  padding-top: var(--s5);
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.direct-list li {
+  position: relative;
+  padding-left: 20px;
+}
+.direct-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--red);
+}
+
 /* ---------- Kontakt ---------- */
 
 .contact {
@@ -1046,9 +1233,17 @@ h2 {
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
+.panel-value.is-long { font-size: clamp(1.2rem, 5.2vw, 1.5rem); line-height: 1.3; letter-spacing: -0.015em; }
 .panel-text { margin-top: var(--s2); margin-bottom: var(--s5); color: var(--soft); }
-.panel .btn { margin-top: auto; }
+.panel > .btn,
+.panel-actions { margin-top: auto; }
+.panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+}
 .copy-info { min-height: 1.65em; margin-top: var(--s3); color: var(--ok); font-weight: 600; font-size: 0.95rem; }
+.copy-info.is-bad { color: var(--red-hell); }
 
 /* ---------- Fußzeile ---------- */
 

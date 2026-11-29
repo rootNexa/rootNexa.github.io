@@ -14,6 +14,11 @@ const CONFIG = {
   // Dein GitHub-Profil.
   github: 'https://github.com/rootNexa',
 
+  // E-Mail-Adresse für Projekt-Anfragen. Nur hier ändern.
+  // Steht hier nichts, verschwinden das Formular und das E-Mail-Feld.
+  // Achtung: In index.html steht die Adresse noch einmal im <noscript>-Teil.
+  email: 'hello@nexasystems.me',
+
   // Dein Discord-Name. Solange hier nichts steht, wird das Discord-Feld
   // im Bereich "Contact" nicht gezeigt.
   discord: 'bomba_now',
@@ -46,6 +51,35 @@ const TEXTE = {
     navStack: 'Stack',
     navStatus: 'Status',
     navContact: 'Contact',
+    navStart: 'Start a project',
+    heroStart: 'Start a project',
+    startTitle: 'Start a project',
+    startText: 'Tell me what you need. The form writes the e-mail for you.',
+    formName: 'Your name',
+    formType: 'What do you need?',
+    formTime: 'Timeline',
+    formOptional: '(optional)',
+    formMessage: 'Your message',
+    formSend: 'Open e-mail draft',
+    formNote: 'This opens your e-mail app with the message filled in. You send it yourself.',
+    formAgain: 'Open the draft again',
+    formNameHint: 'Please enter your name.',
+    formMessageHint: 'Please write a short message.',
+    formOpened: 'Your e-mail app should open now. Nothing happened?',
+    mailSubject: 'Project enquiry: {type} – {name}',
+    mailName: 'Name',
+    mailType: 'Project type',
+    mailTime: 'Timeline',
+    mailMessage: 'Message',
+    mailFooter: 'Written with the enquiry form on the rootNexa portfolio.',
+    mailLabel: 'E-mail',
+    mailCopy: 'Copy address',
+    mailWrite: 'Write an e-mail',
+    directTitle: 'Prefer to write directly?',
+    directNoApp: 'No mail app? Copy the address.',
+    directPrivacy: 'This page sends and stores nothing. Your text stays in your browser until you send the e-mail.',
+    contactMail: 'For project enquiries and questions.',
+    copyFailMail: 'That did not work. Please select the address and copy it yourself.',
     heroClaim: 'Full-stack developer building community platforms, bots and game infrastructure.',
     heroLead: 'I design, build and run my projects end to end. From the first line of code to the server they run on.',
     heroWork: 'View work',
@@ -101,6 +135,35 @@ const TEXTE = {
     navStack: 'Stack',
     navStatus: 'Status',
     navContact: 'Kontakt',
+    navStart: 'Projekt anfragen',
+    heroStart: 'Projekt anfragen',
+    startTitle: 'Projekt anfragen',
+    startText: 'Sag mir, was du brauchst. Das Formular schreibt die E-Mail für dich.',
+    formName: 'Dein Name',
+    formType: 'Was brauchst du?',
+    formTime: 'Zeitrahmen',
+    formOptional: '(freiwillig)',
+    formMessage: 'Deine Nachricht',
+    formSend: 'E-Mail-Entwurf öffnen',
+    formNote: 'Das öffnet dein E-Mail-Programm. Die Nachricht ist schon eingetragen. Du schickst sie selbst ab.',
+    formAgain: 'Entwurf noch einmal öffnen',
+    formNameHint: 'Bitte trag deinen Namen ein.',
+    formMessageHint: 'Bitte schreib eine kurze Nachricht.',
+    formOpened: 'Dein E-Mail-Programm sollte sich jetzt öffnen. Nichts passiert?',
+    mailSubject: 'Projekt-Anfrage: {type} – {name}',
+    mailName: 'Name',
+    mailType: 'Art des Projekts',
+    mailTime: 'Zeitrahmen',
+    mailMessage: 'Nachricht',
+    mailFooter: 'Geschrieben mit dem Anfrage-Formular im Portfolio von rootNexa.',
+    mailLabel: 'E-Mail',
+    mailCopy: 'Adresse kopieren',
+    mailWrite: 'E-Mail schreiben',
+    directTitle: 'Lieber direkt schreiben?',
+    directNoApp: 'Kein E-Mail-Programm? Kopiere die Adresse.',
+    directPrivacy: 'Diese Seite sendet und speichert nichts. Dein Text bleibt in deinem Browser, bis du die E-Mail abschickst.',
+    contactMail: 'Für Projekt-Anfragen und Fragen.',
+    copyFailMail: 'Das hat nicht geklappt. Markiere die Adresse und kopiere sie selbst.',
     heroClaim: 'Full-Stack-Entwickler. Ich baue Community-Plattformen, Bots und Spiel-Infrastruktur.',
     heroLead: 'Ich plane, baue und betreibe meine Projekte selbst. Vom ersten Code bis zum Server.',
     heroWork: 'Arbeiten ansehen',
@@ -274,8 +337,8 @@ const ARBEITEN = [
       de: 'Verschiedene Arten zu spielen: auf einer Erdkarte, normales Survival, mit Mods und Hardcore.'
     },
     gebaut: {
-      en: 'Four servers: Nexa Nations, Nexa SMP, MCM and Nexa OneLife. Each one has its own website and live map.',
-      de: 'Vier Server: Nexa Nations, Nexa SMP, MCM und Nexa OneLife. Jeder hat eine eigene Webseite und eine Live-Karte.'
+      en: 'Four servers: Nexa Nations, Nexa SMP, MCM and Nexa OneLife. They come with their own websites and live maps.',
+      de: 'Vier Server: Nexa Nations, Nexa SMP, MCM und Nexa OneLife. Dazu gibt es eigene Webseiten und Live-Karten.'
     },
     punkte: [
       { en: 'MCM: modded Fabric server with a custom mod for economy, shop and admin panel', de: 'MCM: Fabric-Server mit Mods. Eine eigene Mod bringt Wirtschaft, Shop und Admin-Panel' },
@@ -474,6 +537,29 @@ const ARBEITSWEISE = [
   }
 ];
 
+/* ---------- 8. ANFRAGE-FORMULAR (hier ändern) ----------
+   arten  = Auswahl bei "Was brauchst du?"
+   zeiten = Auswahl bei "Zeitrahmen". Der erste Eintrag heißt "keine Angabe". */
+
+const ANFRAGE = {
+  arten: [
+    { en: 'Discord bot', de: 'Discord-Bot' },
+    { en: 'Web dashboard or web app', de: 'Web-Dashboard oder Web-App' },
+    { en: 'MDT/CAD or staff tools', de: 'MDT/CAD oder Team-Werkzeuge' },
+    { en: 'Minecraft server or plugin', de: 'Minecraft-Server oder Plugin' },
+    { en: 'Roblox game or scripts', de: 'Roblox-Spiel oder Skripte' },
+    { en: 'Hosting and monitoring', de: 'Hosting und Überwachung' },
+    { en: 'Custom tool', de: 'Eigenes Werkzeug' },
+    { en: 'Something else', de: 'Etwas anderes' }
+  ],
+  zeiten: [
+    { en: 'Not specified', de: 'Keine Angabe' },
+    { en: 'Flexible', de: 'Flexibel' },
+    { en: 'Within a month', de: 'Innerhalb eines Monats' },
+    { en: 'As soon as possible', de: 'So schnell wie möglich' }
+  ]
+};
+
 /* =========================================================
    Ab hier musst du nichts mehr ändern.
    ========================================================= */
@@ -491,7 +577,7 @@ const ARBEITSWEISE = [
   var markeY = null;
 
   /* Alte deutsche Sprung-Marken zeigen auf die neuen Abschnitte. */
-  var ALTE_MARKEN = { start: 'top', inhalt: 'main', projekte: 'projects', kontakt: 'contact' };
+  var ALTE_MARKEN = { inhalt: 'main', projekte: 'projects', kontakt: 'contact', anfrage: 'start' };
 
   /* Zeichnungen für die Karten "Was ich kann". */
   var ICONS = {
@@ -516,7 +602,8 @@ const ARBEITSWEISE = [
   function ui(key, ersatz) {
     var s = (TEXTE[LANG] && TEXTE[LANG][key]) || TEXTE.en[key] || '';
     if (ersatz) {
-      Object.keys(ersatz).forEach(function (k) { s = s.replace('{' + k + '}', ersatz[k]); });
+      /* Mit Funktion ersetzen: so bleiben Zeichen wie $ im Namen unverändert. */
+      Object.keys(ersatz).forEach(function (k) { s = s.replace('{' + k + '}', function () { return String(ersatz[k]); }); });
     }
     return s;
   }
@@ -634,8 +721,10 @@ const ARBEITSWEISE = [
     for (var k = 0; k < knoepfe.length; k++) {
       knoepfe[k].setAttribute('aria-pressed', knoepfe[k].getAttribute('data-lang') === LANG ? 'true' : 'false');
     }
-    var info = $('kopier-info');
-    if (info) info.textContent = '';
+    ['kopier-info', 'mail-kopier-info', 'kontakt-mail-info'].forEach(function (id) {
+      var info = $(id);
+      if (info) info.textContent = '';
+    });
   }
 
   /* ---------- Links aus den Einstellungen setzen ---------- */
@@ -654,7 +743,18 @@ const ARBEITSWEISE = [
     if (feld) feld.hidden = !String(CONFIG.discord || '').trim();
     var jahr = $('jahr');
     if (jahr) jahr.textContent = String(new Date().getFullYear());
+
+    /* E-Mail-Adresse eintragen. Ohne Adresse alle Teile dazu ausblenden. */
+    var mail = mailAdresse();
+    var texte = document.querySelectorAll('[data-mail-text]');
+    for (var t1 = 0; t1 < texte.length; t1++) texte[t1].textContent = mail;
+    var mailLinks = document.querySelectorAll('[data-mail-link]');
+    for (var t2 = 0; t2 < mailLinks.length; t2++) mailLinks[t2].setAttribute('href', 'mailto:' + mail);
+    var nurMail = document.querySelectorAll('[data-mail-only]');
+    for (var t3 = 0; t3 < nurMail.length; t3++) nurMail[t3].hidden = !mail;
   }
+
+  function mailAdresse() { return String(CONFIG.email || '').trim(); }
 
   /* ---------- Zahlen-Leiste ---------- */
 
@@ -853,21 +953,23 @@ const ARBEITSWEISE = [
     return ok;
   }
 
-  function kopierenBauen() {
-    var knopf = $('discord-kopieren');
-    var info = $('kopier-info');
+  /* Macht aus einem Knopf einen Kopier-Knopf. holen() liefert den Text. */
+  function kopierKnopf(knopfId, infoId, holen, fehlerKey) {
+    var knopf = $(knopfId);
+    var info = $(infoId);
     if (!knopf) return;
     var uhr = null;
 
     function melden(ok) {
       if (!info) return;
-      info.textContent = ok ? ui('copied') : ui('copyFail');
+      info.textContent = ok ? ui('copied') : ui(fehlerKey);
+      info.classList.toggle('is-bad', !ok);
       clearTimeout(uhr);
       uhr = setTimeout(function () { info.textContent = ''; }, 4000);
     }
 
     knopf.addEventListener('click', function () {
-      var text = CONFIG.discord;
+      var text = holen();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(
           function () { melden(true); },
@@ -876,6 +978,122 @@ const ARBEITSWEISE = [
       } else {
         melden(kopierenAlt(text));
       }
+    });
+  }
+
+  function kopierenBauen() {
+    kopierKnopf('discord-kopieren', 'kopier-info', function () { return CONFIG.discord; }, 'copyFail');
+    kopierKnopf('mail-kopieren', 'mail-kopier-info', mailAdresse, 'copyFailMail');
+    kopierKnopf('kontakt-mail-kopieren', 'kontakt-mail-info', mailAdresse, 'copyFailMail');
+  }
+
+  /* ---------- Anfrage-Formular ----------
+     Es gibt keinen Server. Das Formular baut nur einen mailto:-Link
+     und öffnet damit das E-Mail-Programm des Besuchers. */
+
+  /* Füllt die beiden Auswahl-Felder in der aktuellen Sprache. Die Wahl bleibt erhalten. */
+  function anfrageTexte() {
+    auswahlFuellen($('anfrage-art'), ANFRAGE.arten);
+    auswahlFuellen($('anfrage-zeit'), ANFRAGE.zeiten);
+    hinweisSetzen($('anfrage-name'), '');
+    hinweisSetzen($('anfrage-text'), '');
+    anfrageMeldung('', '');
+  }
+
+  function auswahlFuellen(feld, liste) {
+    if (!feld) return;
+    var alt = feld.selectedIndex > 0 ? feld.selectedIndex : 0;
+    leeren(feld);
+    liste.forEach(function (eintrag, i) {
+      var o = el('option', '', t(eintrag));
+      o.value = String(i);
+      feld.appendChild(o);
+    });
+    feld.selectedIndex = alt < liste.length ? alt : 0;
+  }
+
+  /* Zeigt einen Hinweis unter einem Feld. Leerer Text nimmt ihn wieder weg. */
+  function hinweisSetzen(feld, text) {
+    if (!feld) return;
+    var hinweis = $(feld.id + '-hint');
+    if (hinweis) hinweis.textContent = text;
+    if (text) feld.setAttribute('aria-invalid', 'true');
+    else feld.removeAttribute('aria-invalid');
+  }
+
+  function anfrageMeldung(text, url) {
+    var info = $('anfrage-info-text');
+    var link = $('anfrage-link');
+    var zeile = $('anfrage-info');
+    if (info) info.textContent = text;
+    if (zeile) zeile.classList.toggle('is-on', !!text);
+    if (link) {
+      link.hidden = !url;
+      if (url) link.setAttribute('href', url);
+      else link.removeAttribute('href');
+    }
+  }
+
+  /* Macht aus einer Eingabe eine saubere Zeile (keine Zeilen-Umbrüche, keine doppelten Leerzeichen). */
+  function eineZeile(text) {
+    return String(text || '').replace(/[\u0000-\u001F\u007F]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  /* Baut den mailto:-Link aus den Angaben. */
+  function mailtoBauen(angaben) {
+    var betreff = ui('mailSubject', { type: angaben.art, name: angaben.name });
+    var zeilen = [
+      ui('mailName') + ': ' + angaben.name,
+      ui('mailType') + ': ' + angaben.art
+    ];
+    if (angaben.zeit) zeilen.push(ui('mailTime') + ': ' + angaben.zeit);
+    zeilen.push('', ui('mailMessage') + ':', angaben.text, '', '--', ui('mailFooter'));
+    /* E-Mail braucht CRLF als Zeilen-Ende. */
+    var text = zeilen.join('\n').replace(/\r\n?/g, '\n').replace(/\n/g, '\r\n');
+    return 'mailto:' + mailAdresse() +
+      '?subject=' + encodeURIComponent(betreff) +
+      '&body=' + encodeURIComponent(text);
+  }
+
+  function anfrageBauen() {
+    var form = $('anfrage');
+    if (!form) return;
+    var name = $('anfrage-name');
+    var art = $('anfrage-art');
+    var zeit = $('anfrage-zeit');
+    var text = $('anfrage-text');
+
+    [name, text].forEach(function (feld) {
+      if (!feld) return;
+      feld.addEventListener('input', function () {
+        if (feld.value.trim()) hinweisSetzen(feld, '');
+      });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var n = eineZeile(name.value);
+      var m = String(text.value || '').replace(/\r\n?/g, '\n').trim();
+
+      hinweisSetzen(name, n ? '' : ui('formNameHint'));
+      hinweisSetzen(text, m ? '' : ui('formMessageHint'));
+      if (!n || !m) {
+        anfrageMeldung('', '');
+        (n ? text : name).focus();
+        return;
+      }
+
+      var url = mailtoBauen({
+        name: n,
+        art: t(ANFRAGE.arten[art.selectedIndex] || ANFRAGE.arten[0]),
+        zeit: zeit.selectedIndex > 0 ? t(ANFRAGE.zeiten[zeit.selectedIndex]) : '',
+        text: m
+      });
+      anfrageMeldung(ui('formOpened'), url);
+      /* Den Link "anklicken". So öffnet der Browser das E-Mail-Programm. */
+      var link = $('anfrage-link');
+      if (link) link.click();
+      else window.location.href = url;
     });
   }
 
@@ -1095,7 +1313,7 @@ const ARBEITSWEISE = [
   function allesZeigen() {
     /* Jeder Teil läuft für sich. Ein Fehler stoppt nicht den Rest. */
     [texteSetzen, linksSetzen, zahlenBauen, koennenBauen, arbeitenBauen, projekteBauen, filterBauen,
-      stackBauen, arbeitsweiseBauen, function () { statusZeigen(false); }, nummerieren, einblenden]
+      stackBauen, arbeitsweiseBauen, anfrageTexte, function () { statusZeigen(false); }, nummerieren, einblenden]
       .forEach(function (teil) {
         try { teil(); } catch (e) { /* still weiter */ }
       });
@@ -1112,7 +1330,7 @@ const ARBEITSWEISE = [
     allesZeigen();
     ERSTER_AUFBAU = false;
 
-    [spracheKnoepfe, kopierenBauen, menueBauen, menueMarkieren, zurMarke, statusLaden]
+    [spracheKnoepfe, kopierenBauen, anfrageBauen, menueBauen, menueMarkieren, zurMarke, statusLaden]
       .forEach(function (teil) {
         try { teil(); } catch (e) { /* still weiter */ }
       });
