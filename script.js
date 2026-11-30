@@ -527,7 +527,7 @@ const STACK = [
 const ARBEITSWEISE = [
   {
     titel: { en: 'End to end', de: 'Von Anfang bis Ende' },
-    text: { en: 'I take a project from the first idea to a running service. I handle code, server and website myself.', de: 'Ich bringe ein Projekt von der Idee bis zum laufenden Dienst. Code, Server und Webseite kommen aus einer Hand.' }
+    text: { en: 'I take a project from the first idea to a running service. Code, server and website come from one place.', de: 'Ich bringe ein Projekt von der Idee bis zum laufenden Dienst. Code, Server und Webseite kommen aus einer Hand.' }
   },
   {
     titel: { en: 'I run what I build', de: 'Ich betreibe, was ich baue' },
@@ -539,7 +539,7 @@ const ARBEITSWEISE = [
   },
   {
     titel: { en: 'Clear for everyone', de: 'Klar für alle' },
-    text: { en: 'I write guides in plain words, so people without a technical background can use what I build.', de: 'Ich schreibe Anleitungen in einfachen Worten. So können auch Menschen ohne Technik-Wissen meine Sachen nutzen.' }
+    text: { en: 'Every project comes with a guide in plain words, so people without a technical background can use it.', de: 'Zu jedem Projekt gibt es eine Anleitung in einfachen Worten. So können es auch Menschen ohne Technik-Wissen nutzen.' }
   }
 ];
 
