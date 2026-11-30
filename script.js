@@ -23,6 +23,10 @@ const CONFIG = {
   // privat adden. Kontakt laeuft ueber E-Mail und den Nexa-Systems-Server.
   discord: '',
 
+  // Einladungs-Link zum Discord-Server von Nexa Systems (https://discord.gg/...).
+  // Solange hier nichts steht, wird das Feld "Discord server" nicht gezeigt.
+  discordServer: 'https://discord.gg/nexasystems',
+
   // Adresse der Status-Seite und der Status-Daten.
   statusSeite: 'https://status.nexasystems.me',
   statusDaten: 'https://status.nexasystems.me/status.json',
@@ -39,7 +43,7 @@ const CONFIG = {
 const TEXTE = {
   en: {
     title: 'rootNexa – Full-stack developer · Nexa Systems',
-    description: 'rootNexa is a full-stack developer building community platforms, Discord bots, web dashboards and game servers under the Nexa Systems brand.',
+    description: 'rootNexa is a full-stack developer building Discord bots, web dashboards, internal tools and the servers they run on, under the Nexa Systems brand.',
     skip: 'Skip to content',
     brandAria: 'rootNexa – back to top',
     navAria: 'Main menu',
@@ -80,7 +84,7 @@ const TEXTE = {
     directPrivacy: 'This page sends and stores nothing. Your text stays in your browser until you send the e-mail.',
     contactMail: 'For project enquiries and questions.',
     copyFailMail: 'That did not work. Please select the address and copy it yourself.',
-    heroClaim: 'Full-stack developer building community platforms, bots and game infrastructure.',
+    heroClaim: 'Full-stack developer building bots, dashboards, internal tools and the servers they run on.',
     heroLead: 'I design, build and run my projects end to end. From the first line of code to the server they run on.',
     heroWork: 'View work',
     factsAria: 'At a glance',
@@ -115,15 +119,15 @@ const TEXTE = {
     contactText: 'Have a question or an idea? Get in touch.',
     contactGithub: 'My code lives here.',
     contactGithubBtn: 'Open profile',
-    contactDiscord: 'Copy the name. Then paste it into Discord.',
-    contactDiscordBtn: 'Copy name',
+    contactDiscord: 'Tickets, free previews and updates. No commands needed.',
+    contactDiscordBtn: 'Join the server',
     copied: 'Copied!',
     copyFail: 'That did not work. Please select the name and copy it yourself.',
     footTop: 'Back to top'
   },
   de: {
     title: 'rootNexa – Full-Stack-Entwickler · Nexa Systems',
-    description: 'rootNexa ist Full-Stack-Entwickler. Er baut Community-Plattformen, Discord-Bots, Web-Dashboards und Spiel-Server unter dem Namen Nexa Systems.',
+    description: 'rootNexa ist Full-Stack-Entwickler. Er baut Discord-Bots, Web-Dashboards, interne Tools und die Server dahinter, unter dem Namen Nexa Systems.',
     skip: 'Zum Inhalt springen',
     brandAria: 'rootNexa – zum Anfang',
     navAria: 'Hauptmenü',
@@ -164,7 +168,7 @@ const TEXTE = {
     directPrivacy: 'Diese Seite sendet und speichert nichts. Dein Text bleibt in deinem Browser, bis du die E-Mail abschickst.',
     contactMail: 'Für Projekt-Anfragen und Fragen.',
     copyFailMail: 'Das hat nicht geklappt. Markiere die Adresse und kopiere sie selbst.',
-    heroClaim: 'Full-Stack-Entwickler. Ich baue Community-Plattformen, Bots und Spiel-Infrastruktur.',
+    heroClaim: 'Full-Stack-Entwickler. Ich baue Bots, Dashboards, interne Tools und die Server dahinter.',
     heroLead: 'Ich plane, baue und betreibe meine Projekte selbst. Vom ersten Code bis zum Server.',
     heroWork: 'Arbeiten ansehen',
     factsAria: 'Auf einen Blick',
@@ -199,8 +203,8 @@ const TEXTE = {
     contactText: 'Du hast eine Frage oder eine Idee? Schreib mir.',
     contactGithub: 'Hier liegt mein Code.',
     contactGithubBtn: 'Profil öffnen',
-    contactDiscord: 'Kopiere den Namen. Füge ihn dann in Discord ein.',
-    contactDiscordBtn: 'Namen kopieren',
+    contactDiscord: 'Tickets, Gratis-Previews und Neuigkeiten. Ganz ohne Befehle.',
+    contactDiscordBtn: 'Server beitreten',
     copied: 'Kopiert!',
     copyFail: 'Das hat nicht geklappt. Markiere den Namen und kopiere ihn selbst.',
     footTop: 'Nach oben'
@@ -212,7 +216,8 @@ const TEXTE = {
    wert: 'PROJEKTE' zählt die Liste PROJEKTE von selbst. */
 
 const ZAHLEN = [
-  { wert: '4', text: { en: 'Minecraft servers built and run', de: 'Minecraft-Server gebaut und betrieben' } },
+  // Zahl von status.nexasystems.me (Stand 30.11.2026). Wenn du Dienste dazunimmst, hier anpassen.
+  { wert: '26', text: { en: 'services watched by my own monitoring', de: 'Dienste in meiner eigenen Überwachung' } },
   { wert: 'PROJEKTE', text: { en: 'projects on this page', de: 'Projekte auf dieser Seite' } },
   { wert: '60 s', text: { en: 'between two checks of every service', de: 'zwischen zwei Prüfungen jedes Dienstes' } },
   { wert: '90', text: { en: 'days of status history', de: 'Tage Status-Verlauf' } }
@@ -227,18 +232,28 @@ const KOENNEN = [
     titel: { en: 'Web apps & dashboards', de: 'Web-Apps & Dashboards' },
     punkte: [
       { en: 'Web dashboards with sign-in through Discord (OAuth2).', de: 'Web-Dashboards mit Anmeldung über Discord (OAuth2).' },
-      { en: 'Forms, exams and duty tracking for community teams.', de: 'Formulare, Prüfungen und Dienst-Zeiten für Community-Teams.' },
+      { en: 'Forms with review, statistics and a searchable audit log.', de: 'Formulare mit Prüfung, Statistiken und ein durchsuchbares Audit-Log.' },
       { en: 'A browser learning game with user accounts.', de: 'Ein Lernspiel im Browser mit Benutzer-Konten.' }
     ],
     tags: ['TypeScript', 'Vite', 'Fastify', 'SQLite']
+  },
+  {
+    icon: 'daten',
+    titel: { en: 'Internal tools for teams', de: 'Interne Tools für Teams' },
+    punkte: [
+      { en: 'An MDT/CAD in production: a dispatch board with records and reports.', de: 'Ein MDT/CAD im Einsatz: eine Leitstelle mit Akten und Berichten.' },
+      { en: 'Staff directory, ranks, shift tracking, forms and exams.', de: 'Mitarbeiter-Liste, Ränge, Schicht-Zeiten, Formulare und Prüfungen.' },
+      { en: 'The same building blocks fit companies, support teams and communities.', de: 'Dieselben Bausteine passen für Firmen, Support-Teams und Communities.' }
+    ],
+    tags: ['TypeScript', 'React', 'Fastify', 'SQLite']
   },
   {
     icon: 'bot',
     titel: { en: 'Discord bots & automation', de: 'Discord-Bots & Automatisierung' },
     punkte: [
       { en: 'Several bots that run from one shared codebase.', de: 'Mehrere Bots, die aus einer gemeinsamen Code-Basis laufen.' },
-      { en: 'An audit log with full-text search and archive.', de: 'Ein Audit-Log mit Volltext-Suche und Archiv.' },
-      { en: 'A Rich Presence desktop app with local API and tray icon.', de: 'Eine Rich-Presence-App für den PC mit lokaler API und Tray-Symbol.' }
+      { en: 'Ticket systems with forms, moderation and an audit log with full-text search.', de: 'Ticket-Systeme mit Formularen, Moderation und ein Audit-Log mit Volltext-Suche.' },
+      { en: 'Desktop helpers: a Rich Presence app and a Stream Dock plugin.', de: 'Helfer für den PC: eine Rich-Presence-App und ein Stream-Dock-Plugin.' }
     ],
     tags: ['TypeScript', 'Node.js', 'Discord API']
   },
@@ -253,25 +268,6 @@ const KOENNEN = [
     tags: ['Node.js', 'Fastify', 'SQLite', 'OAuth2']
   },
   {
-    icon: 'block',
-    titel: { en: 'Game servers, plugins & mods', de: 'Spiel-Server, Plugins & Mods' },
-    punkte: [
-      { en: 'Four Minecraft servers on Paper and Fabric.', de: 'Vier Minecraft-Server auf Paper und Fabric.' },
-      { en: 'Custom Java plugins, and a Fabric mod with economy, shop and admin panel.', de: 'Eigene Java-Plugins. Dazu eine Fabric-Mod mit Wirtschaft, Shop und Admin-Panel.' },
-      { en: 'Self-installing modpack, resource pack and live web maps.', de: 'Ein Modpack, das sich selbst installiert. Dazu Ressourcen-Paket und Live-Karten.' }
-    ],
-    tags: ['Java', 'Paper', 'Fabric']
-  },
-  {
-    icon: 'spiel',
-    titel: { en: 'Roblox game development', de: 'Spiele-Entwicklung auf Roblox' },
-    punkte: [
-      { en: 'LCRP: a roleplay game for Roblox, currently in development.', de: 'LCRP: ein Roleplay-Spiel für Roblox. Es ist noch in Entwicklung.' },
-      { en: 'Game code written in Luau.', de: 'Der Spiel-Code ist in Luau geschrieben.' }
-    ],
-    tags: ['Luau', 'Roblox']
-  },
-  {
     icon: 'server',
     titel: { en: 'Infrastructure & operations', de: 'Server & Betrieb' },
     punkte: [
@@ -280,6 +276,16 @@ const KOENNEN = [
       { en: 'Backups and security hardening for the services I run.', de: 'Backups und Absicherung für die Dienste, die ich betreibe.' }
     ],
     tags: ['Debian', 'Caddy', 'systemd', 'Python', 'Git']
+  },
+  {
+    icon: 'block',
+    titel: { en: 'Game servers & game development', de: 'Spiel-Server & Spiele-Entwicklung' },
+    punkte: [
+      { en: 'Four Minecraft servers on Paper and Fabric, with custom plugins and a mod with economy, shop and admin panel.', de: 'Vier Minecraft-Server auf Paper und Fabric. Mit eigenen Plugins und einer Mod mit Wirtschaft, Shop und Admin-Panel.' },
+      { en: 'Self-installing modpack, resource pack and live web maps.', de: 'Ein Modpack, das sich selbst installiert. Dazu Ressourcen-Paket und Live-Karten.' },
+      { en: 'LCRP: a roleplay game for Roblox in Luau, currently in development.', de: 'LCRP: ein Roleplay-Spiel für Roblox in Luau. Es ist noch in Entwicklung.' }
+    ],
+    tags: ['Java', 'Paper', 'Fabric', 'Luau']
   }
 ];
 
@@ -288,10 +294,10 @@ const KOENNEN = [
 const ARBEITEN = [
   {
     name: 'Nexa Systems',
-    art: { en: 'Community platform', de: 'Community-Plattform' },
+    art: { en: 'Team platform', de: 'Team-Plattform' },
     ziel: {
-      en: 'Give roleplay communities their bots, staff tools and records in one system instead of many separate ones.',
-      de: 'Roleplay-Communities bekommen Bots, Team-Werkzeuge und Akten in einem System. Nicht in vielen einzelnen.'
+      en: 'Give a team its bots, staff tools and records in one system instead of many separate ones. It was built for a roleplay community. The same structure fits any organised team.',
+      de: 'Ein Team bekommt Bots, Team-Werkzeuge und Akten in einem System. Nicht in vielen einzelnen. Gebaut wurde es für eine Roleplay-Community. Der Aufbau passt für jedes organisierte Team.'
     },
     gebaut: {
       en: 'One codebase that runs several Discord bots, a web dashboard and an MDT/CAD. That is a dispatch and records system.',
@@ -388,8 +394,8 @@ const PROJEKTE = [
     name: 'Nexa Systems',
     thema: 'web',
     text: {
-      en: 'Discord bots with a web dashboard and audit log. Plus an MDT/CAD: a dispatch and records system for roleplay communities.',
-      de: 'Discord-Bots mit Web-Dashboard und Audit-Log. Dazu ein MDT/CAD: ein Leitstellen- und Akten-System für Roleplay-Communities.'
+      en: 'Discord bots with a web dashboard and audit log. Plus an MDT/CAD: a dispatch and records system for teams.',
+      de: 'Discord-Bots mit Web-Dashboard und Audit-Log. Dazu ein MDT/CAD: ein Leitstellen- und Akten-System für Teams.'
     },
     tags: ['TypeScript', 'Node.js', 'Fastify', 'Vite', 'SQLite'],
     links: [
@@ -543,13 +549,13 @@ const ARBEITSWEISE = [
 
 const ANFRAGE = {
   arten: [
-    { en: 'Discord bot', de: 'Discord-Bot' },
+    { en: 'Discord bot or automation', de: 'Discord-Bot oder Automatisierung' },
     { en: 'Web dashboard or web app', de: 'Web-Dashboard oder Web-App' },
-    { en: 'MDT/CAD or staff tools', de: 'MDT/CAD oder Team-Werkzeuge' },
-    { en: 'Minecraft server or plugin', de: 'Minecraft-Server oder Plugin' },
-    { en: 'Roblox game or scripts', de: 'Roblox-Spiel oder Skripte' },
+    { en: 'Internal tool (staff, shifts, dispatch, support desk)', de: 'Internes Tool (Mitarbeiter, Schichten, Leitstelle, Support)' },
+    { en: 'Website or landing page', de: 'Website oder Landingpage' },
     { en: 'Hosting and monitoring', de: 'Hosting und Überwachung' },
-    { en: 'Custom tool', de: 'Eigenes Werkzeug' },
+    { en: 'Game server or game scripting', de: 'Spiel-Server oder Spiele-Skripte' },
+    { en: 'Desktop tool or integration', de: 'PC-Werkzeug oder Anbindung' },
     { en: 'Something else', de: 'Etwas anderes' }
   ],
   zeiten: [
@@ -736,11 +742,13 @@ const ANFRAGE = {
       var url = ziele[alle[i].getAttribute('data-link')];
       if (url) alle[i].setAttribute('href', url);
     }
-    var name = $('discord-name');
-    if (name) name.textContent = CONFIG.discord;
-    // Ohne Discord-Namen das ganze Feld ausblenden
+    // Discord-Server: nur zeigen, wenn ein Einladungs-Link eingetragen ist (nur https://discord.gg/… oder discord.com/invite/…)
+    var einladung = String(CONFIG.discordServer || '').trim();
+    var gueltig = /^https:\/\/(discord\.gg|discord\.com\/invite)\/[A-Za-z0-9-]+$/.test(einladung);
     var feld = $('discord-feld');
-    if (feld) feld.hidden = !String(CONFIG.discord || '').trim();
+    if (feld) feld.hidden = !gueltig;
+    var beitreten = $('discord-link');
+    if (beitreten && gueltig) beitreten.setAttribute('href', einladung);
     var jahr = $('jahr');
     if (jahr) jahr.textContent = String(new Date().getFullYear());
 
@@ -982,7 +990,6 @@ const ANFRAGE = {
   }
 
   function kopierenBauen() {
-    kopierKnopf('discord-kopieren', 'kopier-info', function () { return CONFIG.discord; }, 'copyFail');
     kopierKnopf('mail-kopieren', 'mail-kopier-info', mailAdresse, 'copyFailMail');
     kopierKnopf('kontakt-mail-kopieren', 'kontakt-mail-info', mailAdresse, 'copyFailMail');
   }

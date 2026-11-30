@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>rootNexa – Full-stack developer · Nexa Systems</title>
-  <meta name="description" content="rootNexa is a full-stack developer building community platforms, Discord bots, web dashboards and game servers under the Nexa Systems brand.">
+  <meta name="description" content="rootNexa is a full-stack developer building Discord bots, web dashboards, internal tools and the servers they run on, under the Nexa Systems brand.">
   <meta name="theme-color" content="#0B0B0D">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://rootnexa.github.io/">
@@ -14,7 +14,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="de_DE">
   <meta property="og:title" content="rootNexa – Full-stack developer · Nexa Systems">
-  <meta property="og:description" content="Community platforms, Discord bots, web dashboards and game servers. Built and run end to end.">
+  <meta property="og:description" content="Discord bots, web dashboards, internal tools and hosting. Built and run end to end.">
   <meta property="og:url" content="https://rootnexa.github.io/">
   <meta property="og:image" content="https://rootnexa.github.io/assets/og.png">
   <meta property="og:image:type" content="image/png">
@@ -30,7 +30,7 @@
     "name": "rootNexa",
     "url": "https://rootnexa.github.io/",
     "sameAs": ["https://github.com/rootNexa"],
-    "description": "Full-stack developer building community platforms, Discord bots, web dashboards and game servers.",
+    "description": "Full-stack developer building Discord bots, web dashboards, internal tools and the servers they run on.",
     "knowsAbout": ["TypeScript", "JavaScript", "Node.js", "Fastify", "Vite", "SQLite", "Java", "Luau", "Python", "Electron", "Linux", "Caddy", "systemd"]
   }
   </script>
@@ -38,7 +38,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <!-- Die Zahl hinter ?v= ist die Version. Nach jeder Änderung an style.css oder script.js um 1 erhöhen.
        Dann laden Besucher sicher die neue Datei und nicht eine alte aus dem Speicher. -->
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=9">
   <script>
     /* Läuft sofort: merkt "JavaScript ist an" und die gewählte Sprache.
        So springt die Seite beim Laden nicht sichtbar um. */
@@ -100,7 +100,7 @@
         <div class="hero-text">
           <p class="eyebrow"><span class="eyebrow-line"></span>Nexa Systems</p>
           <h1 id="hero-title">root<span class="red">Nexa</span></h1>
-          <p class="claim" data-i18n="heroClaim">Full-stack developer building community platforms, bots and game infrastructure.</p>
+          <p class="claim" data-i18n="heroClaim">Full-stack developer building bots, dashboards, internal tools and the servers they run on.</p>
           <p class="lead" data-i18n="heroLead">I design, build and run my projects end to end. From the first line of code to the server they run on.</p>
           <div class="actions">
             <a class="btn btn-main" href="#work">
@@ -322,11 +322,10 @@
           </div>
 
           <div class="panel reveal" id="discord-feld" hidden>
-            <p class="panel-label">Discord</p>
-            <p class="panel-value" id="discord-name"></p>
-            <p class="panel-text" data-i18n="contactDiscord">Copy the name. Then paste it into Discord.</p>
-            <button class="btn btn-ghost" type="button" id="discord-kopieren" data-i18n="contactDiscordBtn">Copy name</button>
-            <p class="copy-info" id="kopier-info" role="status" aria-live="polite"></p>
+            <p class="panel-label">Discord server</p>
+            <p class="panel-value">Nexa Systems</p>
+            <p class="panel-text" data-i18n="contactDiscord">Tickets, free previews and updates. No commands needed.</p>
+            <a class="btn btn-ghost" id="discord-link" href="#contact" rel="noopener" data-i18n="contactDiscordBtn">Join the server</a>
           </div>
         </div>
       </div>
@@ -349,6 +348,6 @@
   </footer>
 
   <!-- Auch hier: die Zahl hinter ?v= nach jeder Änderung um 1 erhöhen. -->
-  <script src="script.js?v=7" defer></script>
+  <script src="script.js?v=9" defer></script>
 </body>
 </html>
